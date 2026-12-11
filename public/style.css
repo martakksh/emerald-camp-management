@@ -1,0 +1,512 @@
+[hidden] { display: none !important; }
+
+:root {
+  --emerald-dark: #064e3b;
+  --emerald-main: #047857;
+  --emerald-light: #10b981;
+  --emerald-bg: #ecfdf5;
+  --emerald-card: #ffffff;
+  --text-color: #1f2937;
+  --gray-light: #f3f4f6;
+  --border-color: #d1d5db;
+  --danger: #ef4444;
+  --danger-dark: #dc2626;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--emerald-bg);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Екран авторизації --- */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.auth-card {
+  background: var(--emerald-card);
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 400px;
+  border-top: 5px solid var(--emerald-main);
+  text-align: center;
+}
+
+.auth-card h1 {
+  color: var(--emerald-dark);
+  margin: 0 0 0.25rem 0;
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+}
+
+.auth-card .subtitle {
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.switch {
+  display: flex;
+  background: var(--gray-light);
+  border-radius: 8px;
+  padding: 4px;
+  margin-bottom: 1.5rem;
+}
+
+.switch button {
+  flex: 1;
+  background: transparent;
+  color: #4b5563;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  height: auto;
+}
+
+.switch button.on {
+  background: white;
+  color: var(--emerald-dark);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* --- Кнопки швидкого входу (Демо) --- */
+.demo-credentials {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--gray-light);
+  text-align: center;
+}
+
+.demo-title {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin: 0 0 0.5rem 0;
+}
+
+.demo-buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.demo-btn {
+  background-color: var(--gray-light);
+  color: var(--emerald-dark);
+  border: 1px solid var(--border-color);
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  height: auto;
+  transition: all 0.2s;
+}
+
+.demo-btn:hover {
+  background-color: var(--emerald-main);
+  color: white;
+  border-color: var(--emerald-main);
+}
+
+/* --- Шапка та навігація додатку --- */
+header {
+  background-color: var(--emerald-dark);
+  color: white;
+  padding: 1.2rem 2rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  display: inline-block;
+}
+
+.who-badge {
+  display: inline-block;
+  margin: 0 0 0 1rem;
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+}
+.who-badge small {
+  opacity: 0.8;
+  margin-left: 0.4rem;
+}
+
+.logout-btn {
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+  padding: 0.4rem 0.8rem;
+  height: auto;
+}
+.logout-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.tabs-nav {
+  max-width: 1000px;
+  margin: 1rem auto 0 auto;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+}
+
+.tabs-nav button {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  height: auto;
+}
+
+.tabs-nav button:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tabs-nav button.on {
+  background: var(--emerald-main);
+  color: white;
+}
+
+/* --- Основний вміст --- */
+main {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h2 {
+  margin: 0 0 0.25rem 0;
+  color: var(--emerald-dark);
+  font-size: 1.5rem;
+}
+
+.panel {
+  background-color: var(--emerald-card);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  border: 1px solid var(--border-color);
+}
+
+.panel h2 {
+  color: var(--emerald-dark);
+  font-size: 1.2rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+/* --- Форми та поля --- */
+form.row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+form.row label {
+  flex: 1;
+  min-width: 180px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4b5563;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.auth-card form label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4b5563;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+input, select, textarea {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--emerald-light);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+button {
+  background-color: var(--emerald-main);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-size: 0.95rem;
+  height: 40px;
+}
+
+button:hover {
+  background-color: var(--emerald-dark);
+}
+
+button.full-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+button.small {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+  height: auto;
+}
+
+button.danger {
+  background-color: var(--danger);
+}
+button.danger:hover {
+  background-color: var(--danger-dark);
+}
+
+button.ok {
+  background-color: #059669;
+}
+button.ok:hover {
+  background-color: #047857;
+}
+
+/* --- Таблиці --- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+th, td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--gray-light);
+}
+
+th {
+  background-color: var(--gray-light);
+  color: var(--emerald-dark);
+  font-weight: 600;
+}
+
+tr:hover {
+  background-color: rgba(236, 253, 245, 0.3);
+}
+
+/* --- Беджові, теги та статус --- */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.badge.Pending { background: #fef3c7; color: #d97706; }
+.badge.Enrolled { background: #d1fae5; color: #065f46; }
+.badge.Rejected { background: #fee2e2; color: #991b1b; }
+
+.squad-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--emerald-bg);
+  color: var(--emerald-dark);
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.squad-tag i {
+  font-style: normal;
+  background: var(--emerald-main);
+  color: white;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+}
+
+.note {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.muted {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.hint {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.empty {
+  text-align: center;
+  color: #6b7280;
+  padding: 2rem;
+  margin: 0;
+}
+
+/* --- Статистика та списки --- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat {
+  background: white;
+  padding: 1.2rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--emerald-main);
+}
+.stat.warn { border-left-color: #d97706; }
+
+.stat b {
+  display: block;
+  font-size: 1.8rem;
+  color: var(--emerald-dark);
+  margin-bottom: 0.2rem;
+}
+
+.stat span {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.kid, .event, .news-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--gray-light);
+  gap: 1rem;
+}
+
+.kid:last-child, .event:last-child, .news-item:last-child {
+  border-bottom: none;
+}
+
+.grow { flex: 1; }
+
+.day {
+  font-weight: 600;
+  color: var(--emerald-dark);
+  background: var(--gray-light);
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.event time {
+  font-weight: 600;
+  color: #4b5563;
+  min-width: 95px;
+}
+
+.news-item {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.news-item h3 {
+  margin: 0 0 0.3rem 0;
+  color: var(--emerald-dark);
+  font-size: 1.1rem;
+}
+.news-item p {
+  margin: 0 0 0.5rem 0;
+  line-height: 1.4;
+}
+
+/* --- Toast сповіщення --- */
+#toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--emerald-dark);
+  color: white;
+  padding: 0.8rem 1.2rem;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  font-size: 0.9rem;
+}
+
+#toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+#toast.err {
+  background: var(--danger);
+}

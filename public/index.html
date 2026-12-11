@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emerald Camp Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- БЛОК АВТОРИЗАЦІЇ (показується, коли користувач не увійшов) -->
+  <div id="auth" class="auth-container">
+    <div class="auth-card">
+      <h1>emerald camp</h1>
+      <p class="subtitle">Система управління дитячим табором</p>
+      
+      <div class="switch">
+        <button data-mode="login" class="on">Вхід</button>
+        <button data-mode="register">Реєстрація (Батьки)</button>
+      </div>
+
+      <!-- Форма входу -->
+      <form id="loginForm">
+        <label>Email <input type="email" name="email" required placeholder="email@example.com"></label>
+        <label>Пароль <input type="password" name="password" required placeholder="••••••"></label>
+        <button type="submit" class="primary full-btn">Увійти</button>
+      </form>
+
+      <!-- Форма реєстрації -->
+      <form id="registerForm" hidden>
+        <label>ПІБ <input type="text" name="full_name" required placeholder="Іван Петренко"></label>
+        <label>Email <input type="email" name="email" required placeholder="email@example.com"></label>
+        <label>Пароль <input type="password" name="password" minlength="6" required placeholder="Мінімум 6 символів"></label>
+        <button type="submit" class="primary full-btn">Зареєструватися</button>
+      </form>
+
+      <!-- Кнопки швидкого входу для перевірки -->
+      <div class="demo-credentials">
+        <p class="demo-title">Швидкий вхід для перевірки:</p>
+        <div class="demo-buttons">
+          <button type="button" class="demo-btn" onclick="fillDemo('admin@camp.ua', 'admin123')">Адмін</button>
+          <button type="button" class="demo-btn" onclick="fillDemo('counselor@camp.ua', 'counselor123')">Вожатий</button>
+          <button type="button" class="demo-btn" onclick="fillDemo('parent@camp.ua', 'parent123')">Батьки</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ОСНОВНИЙ ДОДАТОК (показується після входу) -->
+  <div id="app" hidden>
+    <header>
+      <div class="header-inner">
+        <div>
+          <h1>emerald camp</h1>
+          <p id="who" class="who-badge"></p>
+        </div>
+        <button id="logout" class="logout-btn">Вийти</button>
+      </div>
+      <nav id="tabs" class="tabs-nav"></nav>
+    </header>
+
+    <main>
+      <div class="page-header">
+        <h2 id="pageTitle">Завантаження...</h2>
+        <p id="pageSub" class="muted"></p>
+      </div>
+      <div id="content"></div>
+    </main>
+  </div>
+
+  <!-- Спливаючі сповіщення (Toast) -->
+  <div id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
